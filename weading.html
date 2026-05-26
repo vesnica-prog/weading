@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Heart Animation</title>
+
+    <style>
+      body {
+        margin: 0;
+        height: 100vh;
+        background: linear-gradient(135deg, #ffe6f0, #e6f7ff);
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: Arial;
+      }
+
+      /* MAIN CARD */
+      .card {
+        text-align: center;
+        z-index: 2;
+      }
+
+      h1 {
+        color: #ff4d88;
+      }
+
+      /* HEART */
+      .heart {
+        width: 60px;
+        height: 60px;
+        background: #ff4d88;
+        position: relative;
+        transform: rotate(-45deg);
+        animation: beat 1s infinite;
+        margin: 0 auto 20px;
+      }
+
+      .heart::before,
+      .heart::after {
+        content: "";
+        width: 60px;
+        height: 60px;
+        background: #ff4d88;
+        border-radius: 50%;
+        position: absolute;
+      }
+
+      .heart::before {
+        top: -30px;
+        left: 0;
+      }
+      .heart::after {
+        left: 30px;
+        top: 0;
+      }
+
+      @keyframes beat {
+        0%,
+        100% {
+          transform: rotate(-45deg) scale(1);
+        }
+        50% {
+          transform: rotate(-45deg) scale(1.2);
+        }
+      }
+
+      /* FLOATING HEARTS */
+      .float-heart {
+        position: absolute;
+        width: 15px;
+        height: 15px;
+        background: #ff80aa;
+        transform: rotate(-45deg);
+        animation: floatUp 6s linear infinite;
+        opacity: 0.7;
+      }
+
+      .float-heart::before,
+      .float-heart::after {
+        content: "";
+        width: 15px;
+        height: 15px;
+        background: #ff80aa;
+        border-radius: 50%;
+        position: absolute;
+      }
+
+      .float-heart::before {
+        top: -7px;
+        left: 0;
+      }
+      .float-heart::after {
+        left: 7px;
+        top: 0;
+      }
+
+      @keyframes floatUp {
+        0% {
+          transform: translateY(100vh) rotate(-45deg);
+          opacity: 0;
+        }
+        30% {
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(-10vh) rotate(-45deg);
+          opacity: 0;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="card">
+      <div class="heart"></div>
+      <h1>Soft UI Animation 💖</h1>
+      <p>Perfect for portfolio / Fiverr landing page</p>
+    </div>
+
+    <script>
+      // create floating hearts
+      for (let i = 0; i < 25; i++) {
+        const heart = document.createElement("div");
+        heart.className = "float-heart";
+
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = 3 + Math.random() * 5 + "s";
+        heart.style.opacity = Math.random();
+
+        document.body.appendChild(heart);
+      }
+    </script>
+  </body>
+</html>
